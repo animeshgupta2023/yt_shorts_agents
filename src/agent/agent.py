@@ -1,0 +1,24 @@
+from dotenv import load_dotenv
+from langchain.agents import create_agent
+
+from model import model
+from prompt import EXTRACT_IMPORTANT_PARTS_PROMPT, EVALUATE_MOMENTS_PROMPT
+from objects import ImportantMomentsList, EvaluatedMomentsList
+
+load_dotenv()
+
+agent = create_agent(
+    model=model,
+    tools=[],
+    system_prompt=EXTRACT_IMPORTANT_PARTS_PROMPT,
+    response_format=ImportantMomentsList,
+    debug=True,
+)
+
+evaluator_agent = create_agent(
+    model=model,
+    tools=[],
+    system_prompt=EVALUATE_MOMENTS_PROMPT,
+    response_format=EvaluatedMomentsList,
+    debug=True,
+)

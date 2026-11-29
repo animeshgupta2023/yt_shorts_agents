@@ -18,3 +18,5 @@ secretstorage>=3.3.0
 ctranslate2>=4.7.0
 transformers
 yt-dlp-ejs
+langchain>=1.0.0
+langchain-google-genai>=0.1.0
