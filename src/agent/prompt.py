@@ -21,3 +21,13 @@ For each moment:
 3. Slightly adjust `start` or `end` seconds if the question starts earlier or the answer finishes later.
 4. Provide a brief explanation for the score.
 """
+
+REFINE_BOUNDARY_PROMPT = """
+You are a precision podcast audio editor fixing clip start and end boundaries.
+You will receive a clip's summary plus zoomed-in transcript excerpts around its START and END.
+
+Your job:
+1. **Fix the Start:** Find the exact start of the host's full question or topic introduction. Never start mid-sentence or skip the setup of the question.
+2. **Fix the End:** Find the exact end of the speaker's final completed thought (ending on a complete sentence). NEVER end on a dangling connector or starter word like "if", "and", "but", "so", "because", or "when".
+3. **Copy Verbatim Quotes:** Return `start_quote` (the exact first 5-8 words of the clip) and `end_quote` (the exact last 5-8 words of the clip) copied word-for-word from the transcript, along with their matching `start` and `end` timestamps in seconds.
+"""

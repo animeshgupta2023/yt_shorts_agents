@@ -22,8 +22,13 @@ def _cut_part(
     label: str,
 ) -> None:
     fade_out_start = max(0.0, duration - fade_sec)
-    vf = f"fade=t=in:st=0:d={fade_sec},fade=t=out:st={fade_out_start:.3f}:d={fade_sec}"
-    af = f"afade=t=in:st=0:d={fade_sec},afade=t=out:st={fade_out_start:.3f}:d={fade_sec}"
+
+    audio_fade = 0.06
+    v_fade_out = max(0.0, duration - fade_sec)
+    a_fade_out = max(0.0, duration - audio_fade)
+
+    vf = f"fade=t=in:st=0:d={fade_sec},fade=t=out:st={v_fade_out:.3f}:d={fade_sec}"
+    af = f"afade=t=in:st=0:d={audio_fade},afade=t=out:st={a_fade_out:.3f}:d={audio_fade}"
 
     common_in = [
         "ffmpeg", "-y",

@@ -16,7 +16,7 @@ llm:
     n_gpu_layers: -1 # Offload 100% of layers to RTX 4050
 
 whisper:
-  model_size: "medium" # "small" or "medium"
+  model_size: "small" # "small" or "medium"
   device: "cuda"
   compute_type: "float16" # Use "int8" if VRAM is tight
 

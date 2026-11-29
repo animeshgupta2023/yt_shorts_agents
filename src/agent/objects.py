@@ -21,3 +21,15 @@ class EvaluatedMoment(BaseModel):
 
 class EvaluatedMomentsList(BaseModel):
     moments: List[EvaluatedMoment]
+
+class RefinedBoundary(BaseModel):
+    start: float = Field(..., description="Refined start timestamp in seconds.")
+    end: float = Field(..., description="Refined end timestamp in seconds.")
+    start_quote: str = Field(
+        ...,
+        description="Exact verbatim first 5 to 8 words where the host's question or topic cleanly begins.",
+    )
+    end_quote: str = Field(
+        ...,
+        description="Exact verbatim last 5 to 8 words where the speaker finishes a complete sentence.",
+    )
