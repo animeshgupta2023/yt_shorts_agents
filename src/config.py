@@ -15,6 +15,7 @@ class GeminiConfig(BaseModel):
 
 class LocalGGUFConfig(BaseModel):
     model_path: Path = Path("./models/Qwen3.5-4B-Q4_K_M.gguf")
+    temperature: float = 0.2
     n_ctx: int = 4096
     n_gpu_layers: int = -1
 

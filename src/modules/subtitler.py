@@ -11,7 +11,7 @@ class SubtitleWord(BaseModel):
     start: float
     end: float
 
-
+# advanced substation alpha format
 def format_ass_time(seconds: float) -> str:
     """Format seconds into ASS timestamp standard: H:MM:SS.cs"""
     seconds = max(0.0, seconds)

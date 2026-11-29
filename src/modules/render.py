@@ -60,7 +60,7 @@ def build_crop_expression(trajectory_path: Path) -> Dict[str, Any]:
     }
 
 
-def render_short(
+def render_short( 
     clip_video_path: Path,
     trajectory_path: Path,
     ass_subtitles_path: Path,

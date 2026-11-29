@@ -29,7 +29,7 @@ def test_env():
     """Verify system configuration and GPU initialization."""
     config = load_config()
     console.print("[stage]=== Environment Check ===[/stage]")
-    console.print(f"[info]Workspace Dir:[/info] {config.workspace_dir.resolve()}")
+    console.print(f"[info]Workspace Dir:[/info] {config.project.workspace_dir}")
     console.print(f"[info]Configured LLM Provider:[/info] {config.llm.provider}")
 
     import torch
