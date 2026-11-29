@@ -1,9 +1,9 @@
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 
-from model import model
-from prompt import EXTRACT_IMPORTANT_PARTS_PROMPT, EVALUATE_MOMENTS_PROMPT
-from objects import ImportantMomentsList, EvaluatedMomentsList
+from .models import model
+from .prompt import EXTRACT_IMPORTANT_PARTS_PROMPT, EVALUATE_MOMENTS_PROMPT
+from .objects import ImportantMomentsList, EvaluatedMomentsList
 
 load_dotenv()
 

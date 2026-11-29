@@ -13,7 +13,7 @@ from src.modules.miner import format_transcript_with_timestamps
 from src.modules.stitcher import stitch_moments
 from src.utils.logger import console
 
-from agent import agent, evaluator_agent
+from src.agent.agent import agent, evaluator_agent
 
 def main():
     config = load_config()
@@ -66,11 +66,19 @@ def main():
 
     # Save for inspection & stitching
     out_path = workspace_dir / "good_moments.json"
+    proposed_path = workspace_dir / "proposed_moments.json"
+
+    proposed_path.write_text(
+        json.dumps([m.model_dump() for m in proposed], indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    
     out_path.write_text(
         json.dumps([m.model_dump() for m in good_moments], indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 
+    # stage 4 stitch moments into a new video
     stitch_moments(
         raw_video_path=ingest_res.raw_video_path,
         moments_path=out_path,
