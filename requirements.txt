@@ -1,22 +1,36 @@
+# CLI and terminal output
 typer[all]>=0.12.0
 rich>=13.7.0
+
+# Configuration and structured data
 pydantic>=2.7.0
 pyyaml>=6.0.1
 python-dotenv>=1.0.1
+
+# YouTube ingestion
 yt-dlp>=2024.4.9
+yt-dlp-ejs>=0.2.0
+
+# Speech recognition
 faster-whisper>=1.0.0
+huggingface-hub>=0.23.0
+ctranslate2>=4.7.0
+numpy>=1.24.0
+
+# Gemini highlight mining
 google-genai>=0.1.0
+
+# Local GGUF highlight mining
+llama-cpp-python>=0.2.90
+
+# Vision, tracking, and scene detection
 opencv-python-headless>=4.9.0
 scenedetect[opencv]>=0.6.3
 ultralytics>=8.2.0
-numpy>=1.24.0
 torch>=2.0.0
 torchaudio>=2.0.0
 torchvision>=0.15.0
-llama-cpp-python>=0.2.90
-secretstorage>=3.3.0
-ctranslate2>=4.7.0
-transformers
-yt-dlp-ejs
+
+# Agent-orchestrated condensation workflow
 langchain>=1.0.0
 langchain-google-genai>=0.1.0
