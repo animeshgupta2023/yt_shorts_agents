@@ -39,7 +39,7 @@ Gemini or local GGUF ──► ranked clips.json
 FFmpeg compositing ──► vertical Short MP4
 ```
 
-## Recruiter and engineering highlights
+## Highlights
 
 - **End-to-end media AI pipeline:** implemented all major stages in Python, from URL ingestion through final MP4 export.
 - **Structured LLM outputs:** Pydantic schemas validate generated clip metadata and prevent malformed highlight data from reaching rendering stages.
@@ -66,7 +66,7 @@ The ingestion module accepts a YouTube URL, extracts the 11-character video ID, 
 - Reuses existing `raw.mp4`, `audio.wav`, and `metadata.json` files automatically.
 - Handles Deno-based `yt-dlp-ejs` challenge solving if Deno is installed.
 
-**Implementation:** [`src/modules/ingest.py`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/src/modules/ingest.py)
+**Implementation:** [`src/modules/ingest.py`](./src/modules/ingest.py)
 
 ### 2. Speech transcription and word alignment
 
@@ -80,7 +80,7 @@ The transcription stage loads a local faster-whisper CTranslate2 model and proce
 - Downloads missing standard Whisper models from Hugging Face directly into `models/`.
 - Releases model references and CUDA cache between stages.
 
-**Implementation:** [`src/modules/transcribe.py`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/src/modules/transcribe.py)
+**Implementation:** [`src/modules/transcribe.py`](./src/modules/transcribe.py)
 
 **Output files**
 
@@ -111,7 +111,7 @@ Gemini is the primary provider. If `GEMINI_API_KEY` is absent or the API call fa
 
 Candidate end points are snapped to the nearest real spoken-word boundaries. Clips are sorted by AI score and saved in `clips.json`.
 
-**Implementation:** [`src/modules/miner.py`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/src/modules/miner.py)
+**Implementation:** [`src/modules/miner.py`](./src/modules/miner.py)
 
 ### 4. Scene detection and smart reframing
 
@@ -131,7 +131,7 @@ The reframer then:
 
 The final renderer converts the trajectory into a scene-stable FFmpeg expression and calculates a median crop position for each shot. This prevents both micro-jitter and sudden bad pans across hard cuts.
 
-**Implementation:** [`src/modules/reframer.py`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/src/modules/reframer.py) and [`src/modules/detector.py`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/src/modules/detector.py)
+**Implementation:** [`src/modules/reframer.py`](./src/modules/reframer.py) and [`src/modules/detector.py`](./src/modules/detector.py)
 
 ### 5. Dynamic subtitles
 
@@ -144,7 +144,7 @@ The subtitle stage filters the aligned word list to the selected clip and conver
 - Uses a bottom margin designed to stay above common YouTube overlay UI.
 - Writes a 1080×1920 ASS script for FFmpeg rendering.
 
-**Implementation:** [`src/modules/subtitler.py`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/src/modules/subtitler.py)
+**Implementation:** [`src/modules/subtitler.py`](./src/modules/subtitler.py)
 
 ### 6. Final FFmpeg render
 
@@ -158,11 +158,11 @@ The renderer crops and scales to 9:16, burns subtitles, normalizes audio, and en
 - Automatically retries the same render with CPU `libx264` if NVENC fails.
 - Writes AAC audio at 192 kbps.
 
-**Implementation:** [`src/modules/render.py`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/src/modules/render.py)
+**Implementation:** [`src/modules/render.py`](./src/modules/render.py)
 
 ### 7. Three-agent highlight refinement
 
-[`src/shorter_video.py`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/src/shorter_video.py) is an alternative LangChain/Google GenAI workflow:
+[`src/shorter_video.py`](./src/shorter_video.py) is an alternative LangChain/Google GenAI workflow:
 
 1. An extraction agent proposes important moments.
 2. An evaluation agent scores and filters them.
@@ -293,7 +293,7 @@ The project loads `.env` automatically through `python-dotenv`. Gemini is option
 
 ## Configuration
 
-The default configuration is [`configs/config.yaml`](/home/animesh-gupta/Desktop/projects/yt_shorts_agent/configs/config.yaml).
+The default configuration is [`configs/config.yaml`](./configs/config.yaml).
 
 ```yaml
 project:
